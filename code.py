@@ -10,16 +10,16 @@ def mostrar_tarefa(tarefa):
         print("\nSem tarefas na lista.")
     else:
         print("\nSua(s) Tarefas")
-        for i, tarefa in enumerate(tarefa, star=1):
-            print(f"{1}, {tarefa}")
+        for i, t in enumerate(tarefa, start=1):
+            print(f"{i}. {t}")
 
 def adicionar_tarefa(tarefa):
-    tarefa = input("Insira sua tarefa: ")
-    acresentar_tarefa(tarefa)
+    nova_tarefa = input("Insira sua tarefa: ")
+    tarefa.append(nova_tarefa)
     print("Tarefa Adicionada.")
 
 def remover_tarefa(tarefa):
-    ver_tarefa(tarefa)
+    mostrar_tarefa(tarefa)
     try:
         tarefa_num = int(input("Insira um número para remover: "))
         if 1 <= tarefa_num <= len(tarefa):
@@ -27,8 +27,8 @@ def remover_tarefa(tarefa):
             print(f"Tarefa '{remover}' removida.")
         else:
             print("Número inválido")
-    except: ValueError:
-        print("Porfavor por um número valido!")
+    except ValueError:
+        print("Por favor, insira um número válido!")
 
 def main():
     tarefa = []
@@ -36,7 +36,7 @@ def main():
         mostrar_menu()
         escolher = input("Escolha uma opção (1-4): ")
         if escolher == '1':
-            ver_tarefa(tarefa)
+            mostrar_tarefa(tarefa)
         elif escolher == '2':
             adicionar_tarefa(tarefa)
         elif escolher == '3':
@@ -45,7 +45,7 @@ def main():
             print("Adeus!!")
             break
         else:
-            print("Escolha inválida. Porfavor escolha um número de 1 a 4.")
+            print("Escolha inválida. Por favor, escolha um número de 1 a 4.")
 
-if __name__ == "__else__":
+if __name__ == "__main__":
     main()
